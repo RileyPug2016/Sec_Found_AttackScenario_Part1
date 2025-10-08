@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Scenario: The Lure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .email-body {
+            white-space: pre-wrap;
+        }
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .scenario-card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+        }
+        .btn-primary {
+            background-color: #4f46e5;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #4338ca;
+        }
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #1f2937;
+        }
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+        .btn-danger {
+            background-color: #dc2626;
+            color: white;
+        }
+        .btn-danger:hover {
+            background-color: #b91c1c;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div id="app-container" class="w-full max-w-4xl mx-auto">
+
+        <!-- Initial Scenario Description -->
+        <div id="intro-view" class="bg-white rounded-lg p-8 scenario-card">
+            <h1 class="text-2xl font-bold text-gray-800 mb-4">Scenario: The Triple Threat at Aussie Widgets Pty Ltd</h1>
+            <div class="text-gray-600 space-y-4">
+                <p><strong>Background:</strong> Aussie Widgets is a mid-sized Australian manufacturing company with about 150 employees. They have a standard corporate network and a finance department responsible for accounts.</p>
+                <p>It's a Tuesday morning, the day after a public holiday, and everyone is busy catching up. Brenda, a diligent staff member in the finance department, receives an email. You are Brenda. What do you do?</p>
+            </div>
+            <div class="mt-8 text-center">
+                <button onclick="startSimulation()" class="btn-primary font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105">
+                    Begin Simulation
+                </button>
+            </div>
+        </div>
+
+        <!-- Email Client View -->
+        <div id="email-view" class="hidden">
+            <div class="w-full bg-white rounded-lg scenario-card overflow-hidden">
+                <div class="p-6 border-b border-gray-200">
+                    <h2 class="text-xl font-bold text-gray-800">URGENT: Overdue Business Activity Statement (BAS) Lodgement - Penalty Notice</h2>
+                    <div class="mt-4 flex items-center space-x-4 text-sm text-gray-600">
+                        <div class="w-10 h-10 bg-red-500 text-white flex items-center justify-center rounded-full font-bold">A</div>
+                        <div>
+                            <p class="font-semibold">claims@ato-gov.au</p>
+                            <p>To: brenda@aussiewidgets.com.au</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 text-gray-700 text-sm leading-relaxed">
+                    <p>Dear Aussie Widgets Pty Ltd,</p>
+                    <p class="mt-2">Our records indicate an overdue Business Activity Statement (BAS) lodgement.</p>
+                    <p class="mt-2">A penalty will be applied within <strong>24 hours</strong> unless the attached "Remittance Advice" is reviewed and reconciled immediately.</p>
+                    <p class="mt-2">Please treat this matter with urgency to avoid further action.</p>
+                    <p class="mt-4">Sincerely,</p>
+                    <p>The Australian Taxation Office</p>
+                </div>
+                <div class="p-6 bg-gray-50 border-t border-gray-200">
+                    <h3 class="font-semibold text-gray-800 mb-2">Attachment (1)</h3>
+                    <div class="flex items-center bg-white border border-gray-300 rounded-lg p-3">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                        <span class="text-blue-700 font-medium">ATO_Notice_AW2588.docm</span>
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col sm:flex-row gap-4 justify-end bg-gray-50 border-t">
+                     <button onclick="handleEmailChoice('delete')" class="btn-secondary font-semibold py-2 px-4 rounded-lg">Delete Email</button>
+                    <button onclick="handleEmailChoice('download')" class="btn-primary font-semibold py-2 px-4 rounded-lg">Download and Open</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Word Document View -->
+        <div id="word-view" class="hidden">
+             <div class="w-full bg-white rounded-lg scenario-card overflow-hidden">
+                <div class="bg-blue-800 p-2 flex justify-between items-center">
+                    <span class="text-white text-sm font-semibold">ATO_Notice_AW2588.docm - Microsoft Word</span>
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </div>
+                <div class="bg-yellow-100 border-b-2 border-yellow-400 p-3 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600 mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.21 3.03-1.742 3.03H4.42c-1.532 0-2.492-1.696-1.742-3.03l5.58-9.92zM10 13a1 1 0 110-2 1 1 0 010 2zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
+                    <span class="text-sm text-yellow-800 font-semibold">SECURITY WARNING</span>
+                    <span class="text-sm text-yellow-700 ml-2">Macros have been disabled.</span>
+                    <button onclick="handleDocChoice('enable')" class="ml-auto bg-yellow-300 hover:bg-yellow-400 text-yellow-900 text-xs font-bold py-1 px-3 rounded-md border border-yellow-500">Enable Content</button>
+                </div>
+                <div class="p-8 h-64 flex items-center justify-center bg-gray-200 filter blur-sm">
+                    <p class="text-center text-gray-500 text-lg">"For security reasons, this document is protected. Please click 'Enable Content' to view the details."</p>
+                </div>
+                <div class="p-4 flex justify-end bg-gray-50 border-t">
+                    <button onclick="handleDocChoice('close')" class="btn-secondary font-semibold py-2 px-4 rounded-lg">Close Without Enabling</button>
+                </div>
+             </div>
+        </div>
+
+        <!-- Modal -->
+        <div id="modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+            <div class="bg-white rounded-lg shadow-2xl w-full max-w-lg mx-auto transform transition-all" id="modal-content">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const introView = document.getElementById('intro-view');
+        const emailView = document.getElementById('email-view');
+        const wordView = document.getElementById('word-view');
+        const modal = document.getElementById('modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function startSimulation() {
+            introView.classList.add('hidden');
+            emailView.classList.remove('hidden');
+        }
+
+        function restartSimulation() {
+            modal.classList.add('hidden');
+            emailView.classList.add('hidden');
+            wordView.classList.add('hidden');
+            introView.classList.remove('hidden');
+        }
+        
+        function showModal(title, content, outcomeClass) {
+            modalContent.innerHTML = `
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold ${outcomeClass}">${title}</h3>
+                    <div class="mt-4 text-gray-600 space-y-3">${content}</div>
+                </div>
+                <div class="bg-gray-50 p-4 flex justify-end rounded-b-lg">
+                    <button onclick="${title.includes('Success') || title.includes('Wise') ? 'restartSimulation()' : 'closeModal()'}" class="btn-secondary font-semibold py-2 px-4 rounded-lg">
+                        ${title.includes('Success') || title.includes('Wise') ? 'Restart' : 'Continue'}
+                    </button>
+                    ${(title.includes('Success') || title.includes('Wise')) ? '' : '<button onclick="restartSimulation()" class="ml-2 btn-primary font-semibold py-2 px-4 rounded-lg">Restart Simulation</button>'}
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        function handleEmailChoice(choice) {
+            if (choice === 'download') {
+                emailView.classList.add('hidden');
+                wordView.classList.remove('hidden');
+            } else {
+                const title = 'Success! Threat Avoided.';
+                const content = `
+                    <p>Excellent choice! By deleting the email without opening the attachment, you've protected Aussie Widgets from the first stage of the attack.</p>
+                    <div class="mt-4 p-4 bg-green-50 rounded-lg border border-green-200">
+                        <h4 class="font-bold text-green-800">Key Takeaways:</h4>
+                        <ul class="list-disc list-inside mt-2 text-sm">
+                            <li><strong>Psychological Triggers:</strong> The attackers used urgency, authority (ATO brand), and fear of penalties to pressure you.</li>
+                            <li><strong>Red Flags You Spotted:</strong>
+                                <ul class="list-disc list-inside ml-5">
+                                    <li>The sender's email domain (<span class="font-mono bg-gray-200 px-1 rounded">ato-gov.au</span>) is not the real <span class="font-mono bg-gray-200 px-1 rounded">ato.gov.au</span>.</li>
+                                    <li>The urgent and threatening language is unprofessional for a government body.</li>
+                                    <li>Unsolicited attachments should always be treated with extreme caution.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Prevention:</strong> The best response is to verify directly with the organisation using official contact details or report it to IT.</li>
+                        </ul>
+                    </div>`;
+                showModal(title, content, 'text-green-600');
+            }
+        }
+        
+        function handleDocChoice(choice) {
+            if (choice === 'enable') {
+                const title = 'Danger! Malware Activated.';
+                const content = `
+                    <p>By clicking 'Enable Content', you have activated a malicious macro hidden in the document. This script is now running on your computer, installing malware in the background.</p>
+                    <div class="mt-4 p-4 bg-red-50 rounded-lg border border-red-200">
+                        <h4 class="font-bold text-red-800">What Just Happened?</h4>
+                        <ul class="list-disc list-inside mt-2 text-sm">
+                            <li><strong>The \`.docm\` Extension:</strong> This file type means the document can contain macros (small programs). Attackers use them to run malicious code.</li>
+                            <li><strong>'Enable Content' is a Trap:</strong> This is the modern-day equivalent of running an unknown <span class="font-mono bg-gray-200 px-1 rounded">.exe</span> file. It gives the document permission to execute code.</li>
+                            <li><strong>Consequences:</strong> The attack has now progressed. The next phase, where the malware begins to act, is now underway.</li>
+                        </ul>
+                    </div>
+                    <p class="mt-4"><strong>The simulation ends here for now, but the attack on Aussie Widgets has just begun...</strong></p>
+                `;
+                showModal(title, content, 'text-red-600');
+            } else {
+                 const title = 'Wise Decision! Attack Thwarted.';
+                const content = `
+                    <p>Fantastic! You recognized the danger and refused to enable the content. You've stopped the attacker in their tracks at a critical stage.</p>
+                     <div class="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800">Why This Was the Right Move:</h4>
+                        <ul class="list-disc list-inside mt-2 text-sm">
+                            <li><strong>Recognizing the Red Flag:</strong> The demand to 'Enable Content' to view a supposedly official document is a huge warning sign. Legitimate organizations will not send protected files this way.</li>
+                            <li><strong>Understanding Macros:</strong> You correctly identified that enabling content could run a hidden macro.</li>
+                             <li><strong>Prevention is Key:</strong> At this point, you should report the file to your IT department. They can analyze it in a safe environment.</li>
+                        </ul>
+                    </div>
+                `;
+                showModal(title, content, 'text-blue-600');
+            }
+        }
+    </script>
+
+</body>
+</html>
+
